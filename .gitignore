@@ -1,0 +1,94 @@
+# ============================================================
+# SECRETS / ENVIRONMENT
+# ============================================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.jks
+secrets/
+certs/
+infra/letsencrypt/
+infra/certbot/
+*.secret
+
+# ============================================================
+# Java / Maven
+# ============================================================
+target/
+**/target/
+*.class
+*.jar
+*.war
+*.ear
+.mvn/timing.properties
+
+# ============================================================
+# Node / React / Vite
+# ============================================================
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+.vite/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ============================================================
+# IDE
+# ============================================================
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# ── SECRETS — most important section ─────────────────────────
+# These files hold real credentials for local and production.
+# Templates (.env.example, .env.prod.example) ARE committed.
+# The actual secret files are NEVER committed.
+**/application.properties
+**/application.yml
+**/application-local.properties
+**/application-local.yml
+
+# ✅ ALLOW — only contain ${ENV_VAR} placeholders, safe to commit
+!**/application-docker.properties
+!**/application-prod.properties
+
+# ── Secrets & credentials ─────────────────────────────────────
+# Environment files
+.env
+.env.local
+.env.prod
+.env.staging
+
+# Allow templates
+!.env.example
+!.env.prod.example
+!.env.staging.example
+
+# ============================================================
+# OS
+# ============================================================
+.DS_Store
+Thumbs.db
+
+# ============================================================
+# Logs / runtime
+# ============================================================
+*.log
+logs/
+tmp/
+*.pid
+
+# ============================================================
+# Docker
+# ============================================================
+docker-compose.override.yml
